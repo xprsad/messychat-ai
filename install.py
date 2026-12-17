@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Add Tickproof to another project: python install.py path/to/project"""
+"""Add MessyChat AI to another project: python install.py path/to/project"""
 import subprocess, sys
 from pathlib import Path
 
@@ -22,11 +22,11 @@ def main():
         agents.write_bytes(rules)
         print("Added AGENTS.md")
     elif b"<!-- tickproof -->" in agents.read_bytes():
-        print("AGENTS.md already has Tickproof rules.")
+        print("AGENTS.md already has MessyChat AI rules.")
     else:
         yes = "--append" in sys.argv
         if not yes and sys.stdin.isatty():
-            yes = input("Add Tickproof rules at the bottom of AGENTS.md? (y/N) ").lower() == "y"
+            yes = input("Add MessyChat AI rules at the bottom of AGENTS.md? (y/N) ").lower() == "y"
         if yes:
             with agents.open("ab") as file:
                 file.write(b"\n\n" + rules)
@@ -35,7 +35,7 @@ def main():
             (target / ".tickproof" / "RULES.md").write_bytes(rules)
             print("AGENTS.md not changed, so rules are NOT active. See .tickproof/RULES.md")
     if (target / "GEMINI.md").exists():
-        print("Note: you have GEMINI.md. Check that it does not disagree with Tickproof.")
+        print("Note: you have GEMINI.md. Check that it does not disagree with MessyChat AI.")
 
 if __name__ == "__main__":
     main()

@@ -1,5 +1,5 @@
 <!-- tickproof -->
-# Tickproof rules
+# MessyChat AI rules
 
 At the start of every new chat, run `python tickproof.py init`, then `python tickproof.py status`. Read the result before anything else.
 

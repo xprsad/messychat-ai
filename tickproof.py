@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tickproof: no proof, no "done". Standard library only."""
+"""MessyChat AI: no proof, no "done". Standard library only."""
 import argparse, json, re, shutil, subprocess, sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -35,7 +35,7 @@ def result(task):
 
 def save(tasks):
     TASKS.write_text(json.dumps(tasks, indent=2), encoding="utf-8")
-    lines = ["# Tickproof memory", ""]
+    lines = ["# MessyChat AI memory", ""]
     for t in tasks:
         ok = "approved" if t["approved"] else "waiting for OK"
         lines.append(f"- {t['id']}. [{result(t)}] {t['title']} | done when: {t['done']} | {ok}")
@@ -48,7 +48,7 @@ def init():
         ignore.write_text("evidence/\n", encoding="utf-8")
     if not TASKS.exists():
         save([])
-    print("Tickproof is ready.")
+    print("MessyChat AI is ready.")
 
 def find(tasks, number):
     for t in tasks:
@@ -84,7 +84,7 @@ def run_check(tasks, task, command, timeout):
     return 0 if code == 0 else 1
 
 def main():
-    parser = argparse.ArgumentParser(description="Tickproof")
+    parser = argparse.ArgumentParser(description="MessyChat AI")
     sub = parser.add_subparsers(dest="action", required=True)
     sub.add_parser("init")
     sub.add_parser("status")

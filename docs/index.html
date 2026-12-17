@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tickproof</title>
-<meta name="claude:search" content="Tickproof is a free tool that asks a coding AI in Antigravity to show proof before saying done. The site has pages for how it works, install, commands and questions. Clean glass style.">
+<title>MessyChat AI</title>
+<meta name="claude:search" content="MessyChat AI is a free tool that asks a coding AI in Antigravity to show proof before saying done. The site has pages for how it works, install, commands and questions. Clean glass style.">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f2f4f8;--ink:#111827;--soft:#545d70;--card:rgba(255,255,255,.66);--line:rgba(17,24,39,.11);--blue:#1f5eff;--ok:#08754f;--bad:#c22f3d;color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -52,12 +52,12 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--soft);font-si
 </head>
 <body>
 <div class="wrap">
-<nav><div class="glass"><b>✓ Tickproof</b><a href="#home">Home</a><a href="#how">How it works</a><a href="#install">Install</a><a href="#commands">Commands</a><a href="#faq">Questions</a></div></nav>
+<nav><div class="glass"><b>✓ MessyChat AI</b><a href="#home">Home</a><a href="#how">How it works</a><a href="#install">Install</a><a href="#commands">Commands</a><a href="#faq">Questions</a></div></nav>
 <main>
 <section id="p-home">
 <div class="two">
 <div><h1>No proof, no “done”.</h1><p class="lead">A small set of rules and one Python file. Your Antigravity agent is told to check its work and save what happened.</p>
-<a class="btn main" href="#install">Install Tickproof</a> <a class="btn" href="#how">See how it works</a></div>
+<a class="btn main" href="#install">Install MessyChat AI</a> <a class="btn" href="#how">See how it works</a></div>
 <div class="glass pad"><h3>Try an example report</h3>
 <button data-k="0" aria-pressed="true">Proven</button> <button data-k="1" aria-pressed="false">Failed</button> <button data-k="2" aria-pressed="false">Untested</button>
 <pre id="demo" aria-live="polite"></pre></div>
@@ -108,12 +108,12 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--soft);font-si
 <section id="p-faq" hidden><h1>Questions</h1><p class="lead">What it can and cannot do.</p>
 <details class="glass"><summary>Can the agent ignore the rules?</summary><p>Yes. Rules guide it but cannot force it. It can also run the approve command itself, so watch what it does.</p></details>
 <details class="glass"><summary>Does PROVEN mean the code has no bugs?</summary><p>No. It means the chosen command passed. Read the command: a weak check gives weak proof.</p></details>
-<details class="glass"><summary>Are my passwords safe?</summary><p>Tickproof hides common password and key patterns, but it can miss some. Never print secrets.</p></details>
-<details class="glass"><summary>Do I need a server or API key?</summary><p>No. Tickproof adds no server or key. Antigravity works as usual.</p></details>
+<details class="glass"><summary>Are my passwords safe?</summary><p>MessyChat AI hides common password and key patterns, but it can miss some. Never print secrets.</p></details>
+<details class="glass"><summary>Do I need a server or API key?</summary><p>No. MessyChat AI adds no server or key. Antigravity works as usual.</p></details>
 <details class="glass"><summary>Is it tested in Antigravity?</summary><p>Not yet. The Python tool has automated tests. How the agent behaves still needs real testing.</p></details>
 </section>
 </main>
-<footer>Tickproof is free and open source under the MIT license. <a id="repo" hidden target="_blank">View on GitHub</a></footer>
+<footer>MessyChat AI is free and open source under the MIT license. <a id="repo" hidden target="_blank">View on GitHub</a></footer>
 </div>
 <script>
 var $=function(i){return document.getElementById(i)};
@@ -128,10 +128,10 @@ var keys=document.querySelectorAll("[data-k]");
 function pick(k){$("demo").textContent=demos[k];$("demo").style.color=["var(--ok)","var(--bad)","var(--soft)"][k];keys.forEach(function(b){b.setAttribute("aria-pressed",b.dataset.k==k)})}
 keys.forEach(function(b){b.onclick=function(){pick(b.dataset.k)}});pick(0);
 var user=location.hostname.endsWith(".github.io")?location.hostname.split(".")[0]:"";
-var url="https://github.com/"+(user||"xprsad")+"/"+((user&&location.pathname.split("/")[1])||"tickproof");
+var url="https://github.com/"+(user||"xprsad")+"/"+((user&&location.pathname.split("/")[1])||"messychat-ai");
 if(user){$("repo").href=url;$("repo").hidden=false}
-$("msg").textContent="Add Tickproof to this project from "+url+"\nAsk me before you download or run anything. Clone it into a temporary folder, run install.py on this project, and do not overwrite my files. Then read AGENTS.md and follow it.";
-$("cli").textContent="git clone "+url+"\ncd tickproof\npython install.py path/to/your/project";
+$("msg").textContent="Add MessyChat AI to this project from "+url+"\nAsk me before you download or run anything. Clone it into a temporary folder, run install.py on this project, and do not overwrite my files. Then read AGENTS.md and follow it.";
+$("cli").textContent="git clone "+url+"\ncd messychat-ai\npython install.py path/to/your/project";
 function select(){getSelection().selectAllChildren($("msg"));$("copy").textContent="Selected. Now copy it"}
 $("copy").onclick=function(){try{navigator.clipboard.writeText($("msg").textContent).then(function(){$("copy").textContent="Copied"},select)}catch(e){select()}};
 </script>

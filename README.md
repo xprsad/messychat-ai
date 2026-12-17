@@ -1,10 +1,10 @@
-# Tickproof
+# MessyChat AI
 No proof, no "done". For Antigravity. Needs Python 3.8 or newer. No server, no API key.
 
 ## Easiest way
 Open your project in Antigravity. Paste this:
 
-    Add Tickproof to this project from https://github.com/xprsad/tickproof
+    Add MessyChat AI to this project from https://github.com/xprsad/messychat-ai
     Ask me before you download or run anything. Clone it into a temporary folder,
     run install.py on this project, and do not overwrite my files.
     Then read AGENTS.md and follow it.
