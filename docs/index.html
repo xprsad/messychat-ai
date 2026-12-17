@@ -128,7 +128,7 @@ var keys=document.querySelectorAll("[data-k]");
 function pick(k){$("demo").textContent=demos[k];$("demo").style.color=["var(--ok)","var(--bad)","var(--soft)"][k];keys.forEach(function(b){b.setAttribute("aria-pressed",b.dataset.k==k)})}
 keys.forEach(function(b){b.onclick=function(){pick(b.dataset.k)}});pick(0);
 var user=location.hostname.endsWith(".github.io")?location.hostname.split(".")[0]:"";
-var url="https://github.com/"+(user||"YOUR-USERNAME")+"/"+((user&&location.pathname.split("/")[1])||"tickproof");
+var url="https://github.com/"+(user||"xprsad")+"/"+((user&&location.pathname.split("/")[1])||"tickproof");
 if(user){$("repo").href=url;$("repo").hidden=false}
 $("msg").textContent="Add Tickproof to this project from "+url+"\nAsk me before you download or run anything. Clone it into a temporary folder, run install.py on this project, and do not overwrite my files. Then read AGENTS.md and follow it.";
 $("cli").textContent="git clone "+url+"\ncd tickproof\npython install.py path/to/your/project";
