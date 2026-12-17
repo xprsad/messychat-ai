@@ -4,82 +4,136 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tickproof</title>
-<meta name="claude:search" content="Tickproof is a free tool that makes a coding AI in Antigravity show proof before saying done. The page explains the steps and gives a message to copy. Clean glass style.">
+<meta name="claude:search" content="Tickproof is a free tool that asks a coding AI in Antigravity to show proof before saying done. The site has pages for how it works, install, commands and questions. Clean glass style.">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef1f7;--ink:#101828;--soft:#525c6f;--glass:rgba(255,255,255,.6);--line:rgba(16,24,40,.12);--blue:#2451e6;--ok:#0b7a53;color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1220;--ink:#eef2ff;--soft:#a5aec4;--glass:rgba(30,39,62,.6);--line:rgba(255,255,255,.14);--blue:#8aa6ff;--ok:#55d6a5}}
-:root[data-theme=dark]{--bg:#0d1220;--ink:#eef2ff;--soft:#a5aec4;--glass:rgba(30,39,62,.6);--line:rgba(255,255,255,.14);--blue:#8aa6ff;--ok:#55d6a5}
+:root{--bg:#f2f4f8;--ink:#111827;--soft:#545d70;--card:rgba(255,255,255,.66);--line:rgba(17,24,39,.11);--blue:#1f5eff;--ok:#08754f;--bad:#c22f3d;color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b101c;--ink:#edf1fc;--soft:#a2abc0;--card:rgba(28,37,60,.62);--line:rgba(255,255,255,.12);--blue:#86a5ff;--ok:#53d3a2;--bad:#ff8a93}}
+:root[data-theme=dark]{--bg:#0b101c;--ink:#edf1fc;--soft:#a2abc0;--card:rgba(28,37,60,.62);--line:rgba(255,255,255,.12);--blue:#86a5ff;--ok:#53d3a2;--bad:#ff8a93}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:calc(84px + env(safe-area-inset-top,0px))}
-body{background:radial-gradient(60rem 40rem at 85% 0,rgba(78,120,255,.22),transparent),var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:radial-gradient(55rem 32rem at 80% -5%,rgba(70,120,255,.2),transparent),radial-gradient(40rem 30rem at 0 40%,rgba(40,190,150,.11),transparent),var(--bg);color:var(--ink);font:16px/1.65 Manrope,system-ui,sans-serif;min-height:100vh}
 .wrap{max-width:1040px;margin:auto;padding:0 20px}
-.glass{background:var(--glass);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%)}
+.glass{background:var(--card);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%)}
 nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;padding:12px 0}
-nav .glass{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:10px 18px;border-radius:14px}
-nav b{margin-right:auto}
-a{color:inherit;text-decoration:none}
-nav a:hover{color:var(--blue)}
-a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-header{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:72px 0}
-h1{font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.05;letter-spacing:-.035em;font-weight:800}
-h2{font-size:1.9rem;letter-spacing:-.02em;margin-bottom:20px}
-p{color:var(--soft)}
-header p{margin:20px 0 28px;max-width:34rem}
-.btn{display:inline-block;background:var(--blue);color:var(--bg);border:0;border-radius:10px;padding:12px 22px;font:600 1rem Manrope,system-ui,sans-serif;cursor:pointer;transition:transform .2s}
-.btn:hover{transform:translateY(-2px)}
-.pass{padding:26px;animation:in .8s ease both}
-.pass div{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
-.pass strong{color:var(--ok)}
-.pass .no{color:var(--soft)}
-@keyframes in{from{opacity:0;transform:translateY(16px)}}
-section{padding:40px 0}
-ol{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;list-style-position:inside;padding:0}
-ol li{padding:22px;font-weight:800}
-li p{font-weight:400}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.92rem;padding:22px;margin-bottom:16px}
-footer{padding:40px 0;color:var(--soft)}
-@media(max-width:760px){header{grid-template-columns:1fr;padding:40px 0}ol{grid-template-columns:1fr}nav b{width:100%}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+nav .glass{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:8px 10px 8px 18px}
+nav b{margin-right:auto;font-weight:800;font-size:1.1rem}
+nav a{padding:6px 12px;border-radius:10px;color:var(--soft);text-decoration:none;font-weight:600;font-size:.92rem}
+nav a[aria-current]{background:var(--ink);color:var(--bg)}
+a{color:var(--blue)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+main>section{padding:48px 0;animation:in .45s ease}
+main>section[hidden]{display:none}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+h1{font-size:clamp(2.3rem,6vw,4rem);line-height:1.08;letter-spacing:-.035em;font-weight:800;margin-bottom:18px}
+h2{font-size:1.35rem;margin:44px 0 14px;letter-spacing:-.015em}
+h3{font-size:1.02rem;margin-bottom:6px}
+p,li,td{color:var(--soft)}
+.lead{font-size:1.15rem;max-width:36rem;margin-bottom:24px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid>div{padding:20px}
+.btn,button{display:inline-block;border:1px solid var(--line);border-radius:11px;padding:10px 18px;font:600 .95rem Manrope,system-ui,sans-serif;background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none}
+.main,button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+.pad{padding:20px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.85rem;line-height:1.7;margin:12px 0}
+ol.steps{padding:0;list-style-position:inside}
+ol.steps li{padding:18px 22px;margin-bottom:10px;color:var(--ink);font-weight:800}
+ol.steps p{font-weight:400}
+table{width:100%;border-collapse:collapse}
+td{padding:14px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+td code{color:var(--ink);overflow-wrap:anywhere}
+details{padding:16px 20px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}
+footer{padding:28px 0;border-top:1px solid var(--line);color:var(--soft);font-size:.9rem}
+@media(max-width:760px){.two,.grid{grid-template-columns:1fr}nav b{width:100%}nav a{padding:5px 8px}td{display:block}td:first-child{border:0;padding-bottom:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<nav><div class="glass"><b>Tickproof</b><a href="#how">How it works</a><a href="#start">Get started</a><a href="#results">Results</a></div></nav>
-<header>
-<div><h1>No proof, no “done”.</h1>
-<p>Type in simple or broken English. Your Antigravity agent is told to repeat what you want, wait for your OK, and check its work with a real command.</p>
-<a class="btn" href="#start">Get started</a></div>
-<div class="glass pass" aria-label="Example report">
-<b>Example report</b>
-<div><span>Fix login button</span><strong>PROVEN</strong></div>
-<div><span>Save user name</span><strong style="color:var(--ink)">FAILED</strong></div>
-<div><span>Check on phone</span><span class="no">UNTESTED</span></div>
+<nav><div class="glass"><b>✓ Tickproof</b><a href="#home">Home</a><a href="#how">How it works</a><a href="#install">Install</a><a href="#commands">Commands</a><a href="#faq">Questions</a></div></nav>
+<main>
+<section id="p-home">
+<div class="two">
+<div><h1>No proof, no “done”.</h1><p class="lead">A small set of rules and one Python file. Your Antigravity agent is told to check its work and save what happened.</p>
+<a class="btn main" href="#install">Install Tickproof</a> <a class="btn" href="#how">See how it works</a></div>
+<div class="glass pad"><h3>Try an example report</h3>
+<button data-k="0" aria-pressed="true">Proven</button> <button data-k="1" aria-pressed="false">Failed</button> <button data-k="2" aria-pressed="false">Untested</button>
+<pre id="demo" aria-live="polite"></pre></div>
 </div>
-</header>
-<section id="how"><h2>How it works</h2>
-<ol>
-<li class="glass">You talk<p>“login no work pls fix”. The agent lists small tasks and asks for your OK.</p></li>
-<li class="glass">It checks<p>After each task it runs a command. The output and time are saved.</p></li>
-<li class="glass">It remembers<p>A new chat reads the saved summary first.</p></li>
-</ol></section>
-<section id="start"><h2>Get started</h2>
-<p>Open your project in Antigravity. Copy this message and paste it into the chat. Then open a new chat.</p>
-<pre class="glass" id="msg"></pre>
-<button class="btn" id="copy">Copy message</button> <a id="repo" href="#start" hidden>Open GitHub repo</a></section>
-<section id="results"><h2>What the results mean</h2>
-<p><b>PROVEN</b>: the check command passed. <b>FAILED</b>: it did not pass. <b>UNTESTED</b>: there is no proof.</p>
-<p>Tickproof guides the agent but cannot force it. A weak check gives weak proof.</p></section>
-<footer>Free and open source, MIT license. No server, no API key.</footer>
+<h2>Problems it works on</h2>
+<div class="grid">
+<div class="glass"><h3>Messy messages</h3><p>The agent repeats your request as small tasks, so you can correct it before any code changes.</p></div>
+<div class="glass"><h3>Forgotten work</h3><p>A short memory file keeps tasks and results for the next chat.</p></div>
+<div class="glass"><h3>“Done” with no proof</h3><p>A task is proven only after its check command passes.</p></div>
+</div>
+</section>
+<section id="p-how" hidden><h1>How it works</h1><p class="lead">Every job follows the same path.</p>
+<ol class="steps">
+<li class="glass">You ask<p>Example: “login no work pls fix”.</p></li>
+<li class="glass">The agent reads and replies<p>It reads related code, says “You want:” and lists tasks. Each task has “done when”.</p></li>
+<li class="glass">You say OK<p>If something is unclear, it asks one easy question. No code changes before your OK.</p></li>
+<li class="glass">One task at a time<p>After each task it runs a real command. Command, output, exit code and time are saved.</p></li>
+<li class="glass">You see the result<p>PROVEN: check passed. FAILED: check did not pass. UNTESTED: no evidence.</p></li>
+</ol>
+<h2>What goes in your project</h2>
+<div class="glass"><table>
+<tr><td><code>AGENTS.md</code></td><td>Rules the agent reads</td></tr>
+<tr><td><code>tickproof.py</code></td><td>Saves tasks and proof</td></tr>
+<tr><td><code>.tickproof/tasks.json</code></td><td>Task list and approvals</td></tr>
+<tr><td><code>.tickproof/memory.md</code></td><td>Short summary for a new chat</td></tr>
+<tr><td><code>.tickproof/evidence/</code></td><td>One file for each check, not added to Git</td></tr>
+</table></div>
+</section>
+<section id="p-install" hidden><h1>Install</h1><p class="lead">You need Antigravity, Git and Python 3.8 or newer.</p>
+<h2>Ask your agent</h2>
+<div class="glass pad"><pre id="msg"></pre><button class="main" id="copy">Copy message</button></div>
+<p>Then open a new chat and talk normally.</p>
+<h2>Or do it yourself</h2>
+<div class="glass pad"><pre id="cli"></pre></div>
+<p>If you already have <code>AGENTS.md</code>, the installer asks before adding rules at the bottom. Your old text stays.</p>
+<h2>Check that it works</h2>
+<p>Type <code>make it better</code>. The agent should ask one question and wait.</p>
+</section>
+<section id="p-commands" hidden><h1>Commands</h1><p class="lead">The agent runs these for you. You can run them too.</p>
+<div class="glass"><table>
+<tr><td><code>python tickproof.py init</code></td><td>Sets up the project folder</td></tr>
+<tr><td><code>python tickproof.py add-task "fix login" --done "test passes"</code></td><td>Adds a task</td></tr>
+<tr><td><code>python tickproof.py approve 1</code></td><td>Records your OK for task 1</td></tr>
+<tr><td><code>python tickproof.py run-check 1 -- python -m unittest</code></td><td>Runs the check and saves proof. It stops after 120 seconds unless you add <code>--timeout</code> before the task number.</td></tr>
+<tr><td><code>python tickproof.py status</code></td><td>Shows all tasks and results</td></tr>
+</table></div>
+</section>
+<section id="p-faq" hidden><h1>Questions</h1><p class="lead">What it can and cannot do.</p>
+<details class="glass"><summary>Can the agent ignore the rules?</summary><p>Yes. Rules guide it but cannot force it. It can also run the approve command itself, so watch what it does.</p></details>
+<details class="glass"><summary>Does PROVEN mean the code has no bugs?</summary><p>No. It means the chosen command passed. Read the command: a weak check gives weak proof.</p></details>
+<details class="glass"><summary>Are my passwords safe?</summary><p>Tickproof hides common password and key patterns, but it can miss some. Never print secrets.</p></details>
+<details class="glass"><summary>Do I need a server or API key?</summary><p>No. Tickproof adds no server or key. Antigravity works as usual.</p></details>
+<details class="glass"><summary>Is it tested in Antigravity?</summary><p>Not yet. The Python tool has automated tests. How the agent behaves still needs real testing.</p></details>
+</section>
+</main>
+<footer>Tickproof is free and open source under the MIT license. <a id="repo" hidden target="_blank">View on GitHub</a></footer>
 </div>
 <script>
+var $=function(i){return document.getElementById(i)};
+var pages=["home","how","install","commands","faq"];
+function show(){var h=location.hash.slice(1);if(pages.indexOf(h)<0)h="home";
+pages.forEach(function(p){$("p-"+p).hidden=p!==h});
+document.querySelectorAll("nav a").forEach(function(a){a.hash==="#"+h?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
+scrollTo(0,0)}
+addEventListener("hashchange",show);show();
+var demos=["Task 1: fix login button\ncommand: python -m unittest\noutput: OK\nexit code: 0\nresult: PROVEN","Task 2: save user name\ncommand: python -m unittest\noutput: FAILED (failures=1)\nexit code: 1\nresult: FAILED","Task 3: check on phone\ncommand: none\noutput: none\nexit code: none\nresult: UNTESTED"];
+var keys=document.querySelectorAll("[data-k]");
+function pick(k){$("demo").textContent=demos[k];$("demo").style.color=["var(--ok)","var(--bad)","var(--soft)"][k];keys.forEach(function(b){b.setAttribute("aria-pressed",b.dataset.k==k)})}
+keys.forEach(function(b){b.onclick=function(){pick(b.dataset.k)}});pick(0);
 var user=location.hostname.endsWith(".github.io")?location.hostname.split(".")[0]:"";
 var url="https://github.com/"+(user||"YOUR-USERNAME")+"/"+((user&&location.pathname.split("/")[1])||"tickproof");
-var msg=document.getElementById("msg"),btn=document.getElementById("copy");
-msg.textContent="Add Tickproof to this project from "+url+"\nAsk me before you download or run anything. Clone it into a temporary folder, run install.py on this project, and do not overwrite my files. Then read AGENTS.md and follow it.";
-if(user){var a=document.getElementById("repo");a.href=url;a.hidden=false;a.target="_blank"}
-function select(){getSelection().selectAllChildren(msg);btn.textContent="Selected. Now copy it"}
-btn.onclick=function(){try{navigator.clipboard.writeText(msg.textContent).then(function(){btn.textContent="Copied"},select)}catch(e){select()}};
+if(user){$("repo").href=url;$("repo").hidden=false}
+$("msg").textContent="Add Tickproof to this project from "+url+"\nAsk me before you download or run anything. Clone it into a temporary folder, run install.py on this project, and do not overwrite my files. Then read AGENTS.md and follow it.";
+$("cli").textContent="git clone "+url+"\ncd tickproof\npython install.py path/to/your/project";
+function select(){getSelection().selectAllChildren($("msg"));$("copy").textContent="Selected. Now copy it"}
+$("copy").onclick=function(){try{navigator.clipboard.writeText($("msg").textContent).then(function(){$("copy").textContent="Copied"},select)}catch(e){select()}};
 </script>
 </body>
 </html>
