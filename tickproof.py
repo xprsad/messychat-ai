@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""ProofPass: no proof, no "done". Standard library only."""
+"""Tickproof: no proof, no "done". Standard library only."""
 import argparse, json, re, shutil, subprocess, sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-DIR = ROOT / ".proofpass"
+DIR = ROOT / ".tickproof"
 TASKS = DIR / "tasks.json"
 SECRETS = [
     r"-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?(-----END [A-Z ]*PRIVATE KEY-----|$)",
@@ -25,7 +25,7 @@ def now():
 
 def load():
     if not TASKS.exists():
-        sys.exit("Run first: python proofpass.py init")
+        sys.exit("Run first: python tickproof.py init")
     return json.loads(TASKS.read_text(encoding="utf-8"))
 
 def result(task):
@@ -35,7 +35,7 @@ def result(task):
 
 def save(tasks):
     TASKS.write_text(json.dumps(tasks, indent=2), encoding="utf-8")
-    lines = ["# ProofPass memory", ""]
+    lines = ["# Tickproof memory", ""]
     for t in tasks:
         ok = "approved" if t["approved"] else "waiting for OK"
         lines.append(f"- {t['id']}. [{result(t)}] {t['title']} | done when: {t['done']} | {ok}")
@@ -48,7 +48,7 @@ def init():
         ignore.write_text("evidence/\n", encoding="utf-8")
     if not TASKS.exists():
         save([])
-    print("ProofPass is ready.")
+    print("Tickproof is ready.")
 
 def find(tasks, number):
     for t in tasks:
@@ -80,11 +80,11 @@ def run_check(tasks, task, command, timeout):
     task["exit_code"] = code
     save(tasks)
     print(proof["output"])
-    print(f"{result(task)} (exit {code}). Proof: .proofpass/evidence/{name}")
+    print(f"{result(task)} (exit {code}). Proof: .tickproof/evidence/{name}")
     return 0 if code == 0 else 1
 
 def main():
-    parser = argparse.ArgumentParser(description="ProofPass")
+    parser = argparse.ArgumentParser(description="Tickproof")
     sub = parser.add_subparsers(dest="action", required=True)
     sub.add_parser("init")
     sub.add_parser("status")

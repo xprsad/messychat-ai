@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ProofPass</title>
-<meta name="claude:search" content="ProofPass is a free tool that makes a coding AI in Antigravity show proof before saying done. The page explains the steps and gives a message to copy. Clean glass style.">
+<title>Tickproof</title>
+<meta name="claude:search" content="Tickproof is a free tool that makes a coding AI in Antigravity show proof before saying done. The page explains the steps and gives a message to copy. Clean glass style.">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#eef1f7;--ink:#101828;--soft:#525c6f;--glass:rgba(255,255,255,.6);--line:rgba(16,24,40,.12);--blue:#2451e6;--ok:#0b7a53;color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -45,7 +45,7 @@ footer{padding:40px 0;color:var(--soft)}
 </head>
 <body>
 <div class="wrap">
-<nav><div class="glass"><b>ProofPass</b><a href="#how">How it works</a><a href="#start">Get started</a><a href="#results">Results</a></div></nav>
+<nav><div class="glass"><b>Tickproof</b><a href="#how">How it works</a><a href="#start">Get started</a><a href="#results">Results</a></div></nav>
 <header>
 <div><h1>No proof, no “done”.</h1>
 <p>Type in simple or broken English. Your Antigravity agent is told to repeat what you want, wait for your OK, and check its work with a real command.</p>
@@ -69,14 +69,14 @@ footer{padding:40px 0;color:var(--soft)}
 <button class="btn" id="copy">Copy message</button> <a id="repo" href="#start" hidden>Open GitHub repo</a></section>
 <section id="results"><h2>What the results mean</h2>
 <p><b>PROVEN</b>: the check command passed. <b>FAILED</b>: it did not pass. <b>UNTESTED</b>: there is no proof.</p>
-<p>ProofPass guides the agent but cannot force it. A weak check gives weak proof.</p></section>
+<p>Tickproof guides the agent but cannot force it. A weak check gives weak proof.</p></section>
 <footer>Free and open source, MIT license. No server, no API key.</footer>
 </div>
 <script>
 var user=location.hostname.endsWith(".github.io")?location.hostname.split(".")[0]:"";
-var url="https://github.com/"+(user||"YOUR-USERNAME")+"/"+((user&&location.pathname.split("/")[1])||"proofpass");
+var url="https://github.com/"+(user||"YOUR-USERNAME")+"/"+((user&&location.pathname.split("/")[1])||"tickproof");
 var msg=document.getElementById("msg"),btn=document.getElementById("copy");
-msg.textContent="Add ProofPass to this project from "+url+"\nAsk me before you download or run anything. Clone it into a temporary folder, run install.py on this project, and do not overwrite my files. Then read AGENTS.md and follow it.";
+msg.textContent="Add Tickproof to this project from "+url+"\nAsk me before you download or run anything. Clone it into a temporary folder, run install.py on this project, and do not overwrite my files. Then read AGENTS.md and follow it.";
 if(user){var a=document.getElementById("repo");a.href=url;a.hidden=false;a.target="_blank"}
 function select(){getSelection().selectAllChildren(msg);btn.textContent="Selected. Now copy it"}
 btn.onclick=function(){try{navigator.clipboard.writeText(msg.textContent).then(function(){btn.textContent="Copied"},select)}catch(e){select()}};

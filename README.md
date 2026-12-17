@@ -1,10 +1,10 @@
-# ProofPass
+# Tickproof
 No proof, no "done". For Antigravity. Needs Python 3.8 or newer. No server, no API key.
 
 ## Easiest way
 Open your project in Antigravity. Paste this (change YOUR-USERNAME):
 
-    Add ProofPass to this project from https://github.com/YOUR-USERNAME/proofpass
+    Add Tickproof to this project from https://github.com/YOUR-USERNAME/tickproof
     Ask me before you download or run anything. Clone it into a temporary folder,
     run install.py on this project, and do not overwrite my files.
     Then read AGENTS.md and follow it.
@@ -15,14 +15,14 @@ Then open a **new chat** and talk normally. Example: `login not work pls fix`
     python install.py path/to/your/project
 
 ## See your work
-    python proofpass.py status
+    python tickproof.py status
 
 - PROVEN: the check command passed.
 - FAILED: the check command did not pass.
 - UNTESTED: there is no proof.
 
 ## Good to know
-- The AI can still ignore rules. Look at the saved proof in `.proofpass/evidence/`.
+- The AI can still ignore rules. Look at the saved proof in `.tickproof/evidence/`.
 - A weak check gives weak proof.
 - Hiding passwords is not perfect. Never print them.
 

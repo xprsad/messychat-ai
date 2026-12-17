@@ -3,7 +3,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 
-class ProofPassTest(unittest.TestCase):
+class TickproofTest(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
@@ -14,15 +14,15 @@ class ProofPassTest(unittest.TestCase):
                               capture_output=True, text=True, stdin=subprocess.DEVNULL)
 
     def start(self):
-        shutil.copy(REPO / "proofpass.py", self.dir)
-        self.py("proofpass.py", "init")
-        self.py("proofpass.py", "add-task", "fix login", "--done", "test passes")
+        shutil.copy(REPO / "tickproof.py", self.dir)
+        self.py("tickproof.py", "init")
+        self.py("tickproof.py", "add-task", "fix login", "--done", "test passes")
 
     def check(self, code):
-        return self.py("proofpass.py", "run-check", "1", "--", sys.executable, "-c", code)
+        return self.py("tickproof.py", "run-check", "1", "--", sys.executable, "-c", code)
 
     def status(self):
-        return self.py("proofpass.py", "status").stdout
+        return self.py("tickproof.py", "status").stdout
 
     def test_no_approval_means_no_run(self):
         self.start()
@@ -31,7 +31,7 @@ class ProofPassTest(unittest.TestCase):
 
     def test_passed_then_failed(self):
         self.start()
-        self.py("proofpass.py", "approve", "1")
+        self.py("tickproof.py", "approve", "1")
         self.check("pass")
         self.assertIn("PROVEN", self.status())
         self.assertEqual(self.check("raise SystemExit(3)").returncode, 1)
@@ -39,14 +39,14 @@ class ProofPassTest(unittest.TestCase):
 
     def test_new_chat_reads_memory(self):
         self.start()
-        self.py("proofpass.py", "init")
+        self.py("tickproof.py", "init")
         self.assertIn("fix login", self.status())
 
     def test_secret_is_hidden(self):
         self.start()
-        self.py("proofpass.py", "approve", "1")
+        self.py("tickproof.py", "approve", "1")
         self.check("print('API_KEY=abc123secretvalue')")
-        proof = next((self.dir / ".proofpass" / "evidence").iterdir()).read_text()
+        proof = next((self.dir / ".tickproof" / "evidence").iterdir()).read_text()
         self.assertNotIn("abc123secretvalue", proof)
         self.assertEqual(json.loads(proof)["exit_code"], 0)
 
@@ -58,7 +58,7 @@ class ProofPassTest(unittest.TestCase):
         self.py(REPO / "install.py", self.dir, "--append")
         self.py(REPO / "install.py", self.dir, "--append")
         self.assertTrue(agents.read_text().startswith("my rules\n"))
-        self.assertEqual(agents.read_text().count("<!-- proofpass -->"), 1)
+        self.assertEqual(agents.read_text().count("<!-- tickproof -->"), 1)
 
 if __name__ == "__main__":
     unittest.main()
